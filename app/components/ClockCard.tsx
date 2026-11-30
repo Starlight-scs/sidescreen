@@ -14,12 +14,32 @@ const timeFormat = new Intl.DateTimeFormat('en-US', {
   timeZone: TIME_ZONE,
 });
 
-const dateFormat = new Intl.DateTimeFormat('en-US', {
-  month: 'numeric',
+const dateParts = new Intl.DateTimeFormat('en-US', {
+  weekday: 'long',
+  month: 'long',
   day: 'numeric',
-  year: 'numeric',
   timeZone: TIME_ZONE,
 });
+
+// 1st, 2nd, 3rd, 4th ... 11th, 12th, 13th ... 21st, 22nd, 23rd ... 31st
+function ordinal(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1: return `${n}st`;
+    case 2: return `${n}nd`;
+    case 3: return `${n}rd`;
+    default: return `${n}th`;
+  }
+}
+
+// "Monday, November 30th"
+export function formatDate(d: Date): string {
+  const parts = Object.fromEntries(
+    dateParts.formatToParts(d).map((p) => [p.type, p.value])
+  );
+  return `${parts.weekday}, ${parts.month} ${ordinal(Number(parts.day))}`;
+}
 
 export function ClockCard() {
   const [time, setTime] = useState(new Date());
@@ -38,8 +58,8 @@ export function ClockCard() {
       <p className="text-5xl font-mono tracking-tight">
         {timeFormat.format(time)}
       </p>
-      <p className="text-lg text-gray-400 uppercase">
-        {dateFormat.format(time)}
+      <p className="text-lg text-gray-400">
+        {formatDate(time)}
       </p>
     </div>
   );
