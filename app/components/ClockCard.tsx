@@ -14,10 +14,10 @@ const timeFormat = new Intl.DateTimeFormat('en-US', {
   timeZone: TIME_ZONE,
 });
 
-// "December 2, 2026" — month, day, year. No weekday, no ordinal.
+// "12/17/2026" — MM/DD/YYYY. No weekday, no ordinal.
 const dateFormat = new Intl.DateTimeFormat('en-US', {
-  month: 'long',
-  day: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
   year: 'numeric',
   timeZone: TIME_ZONE,
 });
